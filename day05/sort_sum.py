@@ -1,12 +1,34 @@
+# ==============================================================
+# Day 5 | sort_sum.py — sum/max/min, sorted()(새 리스트) vs sort()(원본 변경), count()
+# 실행 방법 : uv run day05/sort_sum.py
+# 실행 결과 :
+#   410 95 60
+#   평균: 82.0
+#   [60, 72, 88, 95, 95]
+#   [95, 95, 88, 72, 60]
+#   [72, 95, 88, 60, 95]
+#   [60, 72, 88, 95, 95]
+#   2
+# ==============================================================
+
+# 점수 5개가 든 리스트 (출력 없음)
 scores = [72, 95, 88, 60, 95]
 
+# 합계(72+95+88+60+95), 최댓값, 최솟값 → 출력: 410 95 60
 print(sum(scores), max(scores), min(scores))
+# 410 ÷ 5 = 82.0 (/ 결과는 항상 소수) → 출력: 평균: 82.0
 print("평균:", sum(scores) / len(scores))
 
-print(sorted(scores)) # 정렬된 '새 리스트'
-print(sorted(scores, reverse=True)) # 큰 것 부터
-print(scores) # 원본은 그대로
+# sorted(): 작은 순으로 정렬된 '새 리스트'를 돌려준다 → 출력: [60, 72, 88, 95, 95]
+print(sorted(scores))  # 정렬된 '새 리스트'
+# reverse=True: 큰 순으로 정렬 → 출력: [95, 95, 88, 72, 60]
+print(sorted(scores, reverse=True))  # 큰 것 부터
+# sorted()는 원본을 건드리지 않으므로 처음 순서 그대로 → 출력: [72, 95, 88, 60, 95]
+print(scores)  # 원본은 그대로
 
-scores.sort() ## 원본 자체를 정렬
+# sort(): 원본 리스트 자체를 정렬한다 (돌려주는 값은 None) (출력 없음)
+scores.sort()  ## 원본 자체를 정렬
+# 원본이 바뀌었음을 확인 → 출력: [60, 72, 88, 95, 95]
 print(scores)
-print(scores.count(95)) # 95가 몇 개?
+# count(95): 95가 몇 번 들어 있나 → 출력: 2
+print(scores.count(95))  # 95가 몇 개?
