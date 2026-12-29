@@ -1,8 +1,8 @@
 # Day 7 미니 프로젝트: 로그 리포트
 from collections import Counter
 
-LOG_PATH = "day07/server.log"
-REPORT_PATH = "day07/report.txt"
+LOG_PATH = input("로그 파일 경로: ")
+REPORT_PATH = input("리포트 파일 경로: ")
 
 # ---------- 1단계: 읽어서 딕셔너리 리스트로 ----------
 records = []
