@@ -7,7 +7,7 @@ REPORT_PATH = "day07/report.txt"
 # ---------- 1단계: 읽어서 딕셔너리 리스트로 ----------
 records = []
 skipped = 0
-with open("day07/server.log", encoding="utf-8") as f:
+with open(LOG_PATH, encoding="utf-8") as f:
     for line in f:
         line = line.strip()
         if not line:  # 빈 줄
@@ -57,9 +57,34 @@ lines.append("=" * 40)
 lines.append(f"기간: {records[0]['time']} ~ {records[-1]['time']}")
 lines.append(f"전체: {total}건 (건너뛴 줄 {skipped}개)")
 lines.append("")
-lines.append("[레벨별]")
 
+lines.append("[레벨별]")
 for level in ["INFO", "WARN", "ERROR"]:
     count = by_level.get(level, 0)
     lines.append(f"   {level:<5} {count:>3}건 ({count / total * 100:.1f}%)")
 lines.append("")
+
+lines.append("[시간대별]")
+for hour, count in sorted(by_hour.items()):
+    lines.append(f"   {hour}시 {'#' * count} {count}")
+lines.append("")
+
+lines.append("[서비스별 에러]")
+for service, count in Counter(by_service_error).most_common():
+    lines.append(f"   {service} {count}건")
+lines.append("")
+
+lines.append("[에러 목록]")
+for i, r in enumerate(errors, start=1):
+    lines.append(f" {i}. {r['time']} [{r['service']} {r['message']}]")
+lines.append("")
+
+lines.append(f"[사용자] {', '.join(sorted(users))} ({len(users)}명)")
+
+report = "\n".join(lines)
+
+# ---------- 4단계: 화면 출력 + 파일 저장 ----------
+print(report)
+with open(REPORT_PATH, "w", encoding="utf-8") as f:
+    f.write(report + "\n")
+print(f"\n리포트를 {REPORT_PATH} 에 저장했어요.")
